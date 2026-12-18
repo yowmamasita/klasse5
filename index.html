@@ -69,6 +69,13 @@ html.fit .name { font-size: 32px; }
 html.fit .blurb { font-size: 15px; }
 html.fit ol { gap: 4px; }
 html.fit li { font-size: 14.5px; }
+/* Promo for the native game (web only; removed inside the iOS wrapper) */
+.promo { display: flex; align-items: center; gap: 12px; margin-top: 14px; max-width: 340px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: 0 2px 0 var(--line), 0 0 0 2px var(--line) inset; }
+.promo img { flex: none; width: 52px; height: 52px; border-radius: 13px; }
+.promo span { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.25; color: var(--pencil); }
+.promo b { font: 800 16px/1.1 var(--f-display); color: var(--ink); }
+.promo:focus-visible { outline: 3px solid #ffd94a; outline-offset: 3px; }
+html.fit .promo { margin: 0 0 0 auto; align-self: center; max-width: 300px; }
 </style>
 </head>
 <body>
@@ -76,6 +83,11 @@ html.fit li { font-size: 14.5px; }
 <header>
   <h1>Klasse <em>5</em></h1>
   <p>Dein Schuljahr 2026/27 – sieben Fächer, Schritt für Schritt</p>
+  <a class="promo" href="https://apps.apple.com/de/app/id6845373366?ct=klasse5-web&amp;mt=8" rel="noopener">
+    <img src="wissensinseln-icon.webp" alt="" width="52" height="52">
+    <span><b>Neu: das Lernspiel dazu</b>Wissensinseln für iPad, iPhone und Apple TV – üben mit Lotti, auch offline</span>
+  </a>
+  <script>if (window.Capacitor) document.querySelector(".promo").remove(); /* the iOS build is already an app */</script>
 </header>
 <nav class="grid" aria-label="Fächer">
 <a class="subj" href="mathe/" style="--c:#1d5bd0" data-key="mk5">
